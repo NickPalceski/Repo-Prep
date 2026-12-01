@@ -1,0 +1,4 @@
+node_modules/
+out/
+# Outputs and repo list from the owner's private test repos: kept locally, never committed
+private/

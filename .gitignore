@@ -1,0 +1,38 @@
+# Node / Electron
+node_modules/
+dist/
+out/
+release/
+*.log
+
+# Python local AI engine
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Downloaded AI models (fetched on first run, never committed)
+models/
+*.onnx
+*.pt
+*.pth
+*.safetensors
+*.bin
+
+# Local data and secrets
+*.sqlite
+*.db
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Phase 0 spike: third-party clones, weights and outputs
+spikes/local-ai/vendor/
+spikes/local-ai/models/
+spikes/local-ai/out/

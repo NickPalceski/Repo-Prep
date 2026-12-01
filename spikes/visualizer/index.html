@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repo Prep – interviewer visualizer prototype</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <span class="brand">Repo Prep</span>
+      <span class="tag">Interviewer visualizer · prototype</span>
+    </header>
+
+    <section class="stage" aria-label="Interviewer">
+      <canvas id="viz" aria-hidden="true"></canvas>
+      <div class="circle-text" id="circleText" aria-live="polite">
+        <p class="hint">Press a voice to hear the interviewer ask a question.</p>
+      </div>
+    </section>
+
+    <p class="status" id="status" role="status">Idle</p>
+
+    <nav class="controls" aria-label="Prototype controls">
+      <button type="button" class="btn" id="playMale" data-voice="male">
+        <span class="dot dot-voice"></span>Male voice
+      </button>
+      <button type="button" class="btn" id="playFemale" data-voice="female">
+        <span class="dot dot-voice"></span>Female voice
+      </button>
+      <button type="button" class="btn btn-mic" id="mic" aria-pressed="false">
+        <span class="dot dot-mic"></span><span class="label">Mic</span>
+      </button>
+      <button type="button" class="btn btn-ghost" id="stop" disabled>Stop</button>
+    </nav>
+
+    <div class="audition">
+      <label for="voiceSelect">Audition a British voice</label>
+      <select id="voiceSelect" disabled><option>Loading voices…</option></select>
+      <button type="button" class="btn btn-small" id="playSelected" disabled>Play</button>
+    </div>
+
+    <footer class="foot">
+      Bars follow the real audio (Web Audio <code>AnalyserNode</code>). Voices: Kokoro-82M built-in British
+      voices (defaults <code>bm_daniel</code> / <code>bf_emma</code> at 0.92× speed). The mic caption is simulated.
+    </footer>
+  </main>
+
+  <script type="module" src="visualizer.js"></script>
+</body>
+</html>
